@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoBath · Western Lake Erie</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<header><strong><span aria-hidden="true">≋</span> GeoBath</strong><span class="tag">Western Lake Erie</span></header>
+<main>
+  <p class="eyebrow">LAKE OBSERVATORY</p>
+  <h1>Western Lake Erie</h1>
+  <p class="intro">Compare survey depths with satellite estimates, then explore measured water cloudiness.</p>
+  <section class="panel location" aria-labelledby="location-title">
+    <div>
+      <p class="eyebrow">1 · CHOOSE A LOCATION</p>
+      <h2 id="location-title">Find your area on Lake Erie</h2>
+      <p class="note">The numbered rectangles show where we have prepared data. Click one on the map or use the buttons below.</p>
+      <div id="area-buttons" class="area-buttons" role="group" aria-label="Study areas"></div>
+      <p id="area-note" class="note" aria-live="polite"></p>
+    </div>
+    <figure>
+      <canvas id="overview" width="480" height="360" aria-label="Western Lake Erie overview. Use the study area buttons to select one of the three numbered rectangles."></canvas>
+      <figcaption class="note">Western Lake Erie · NOAA depth coverage · North is up</figcaption>
+    </figure>
+  </section>
+  <p class="eyebrow">2 · COMPARE DEPTHS</p>
+  <section class="panel controls" aria-label="Map controls">
+    <label>Image year<select id="year"></select></label>
+    <label>Image season<select id="season"></select></label>
+    <label>Available image<select id="scene"></select></label>
+    <label id="model-control" hidden>Depth model<select id="model"></select></label>
+    <label>Right map<select id="layer"><option value="prediction">Depth estimate</option><option value="error">Difference from survey</option></select></label>
+    <p id="image-note" class="note" role="status"></p><button type="button" id="nearest" hidden></button>
+  </section>
+  <div class="maps">
+    <section class="panel map"><h2>Reference depth</h2><p class="note">NOAA bathymetry · low water datum</p><canvas id="reference" tabindex="0" aria-label="Reference depth map. Click to select a point or use the arrow keys."></canvas></section>
+    <section class="panel map"><h2 id="right-title">Satellite depth estimate</h2><p class="note" id="right-subtitle">Sentinel-2</p><canvas id="prediction" tabindex="0" aria-label="Satellite estimate map. Click to select a point or use the arrow keys."></canvas></section>
+  </div>
+  <div class="panel reading">
+    <div><strong>Selected point</strong><p id="point"></p></div>
+    <div><strong>NOAA depth</strong><p id="survey-value"></p></div>
+    <div><strong>Estimated depth</strong><p id="estimate-value"></p></div>
+    <div><strong>Estimate minus reference</strong><p id="error-value"></p></div>
+    <p class="note legend" id="legend"></p>
+  </div>
+  <section class="panel history">
+    <h2>Measured turbidity history</h2>
+    <p class="note">Water cloudiness measured at NOAA field stations across western Lake Erie. This chart is independent of the map’s satellite date.</p>
+    <div class="filters">
+      <label>Station<select id="station"></select></label>
+      <label>Year<select id="obs-year"></select></label>
+      <label>Season<select id="obs-season"></select></label>
+      <button id="export" type="button">Download CSV</button>
+    </div>
+    <p id="history-note" role="status"></p>
+    <svg id="chart" viewBox="0 0 900 255" role="img" aria-label="Measured turbidity by sample date"></svg>
+    <details><summary>View measurements as a table</summary><table><thead><tr><th>Date</th><th>Turbidity (NTU)</th></tr></thead><tbody id="measurements"></tbody></table></details>
+  </section>
+  <section class="panel history"><h2>U-Net and ResNet performance</h2>
+    <p id="neural-note">U-Net and ResNet results for the Western Lake Erie test are pending.</p>
+    <div id="neural-scores" class="score-table"></div>
+    <p class="note">Use the depth model menu above to see either model’s estimates for the same image.</p>
+    <details>
+    <summary>View separate depth experiment and baselines</summary>
+    <p id="model-note"></p>
+    <div id="performance-summary" class="reading" aria-label="Performance summary"></div>
+    <p id="performance-context" class="note"></p>
+    <div id="scores" class="score-table"></div>
+    <p class="note">Depth estimates are capped at the 0–8 m training range. A water pixel can pass the image mask even when the bottom is too deep or cloudy to see clearly. Scores use only eligible shallow reference pixels in the test area.</p>
+    </details>
+  </section>
+  <footer><a href="https://www.ncei.noaa.gov/products/great-lakes-bathymetry">NOAA depth source</a><a href="https://www.ncei.noaa.gov/archive/accession/0254720">NOAA field records</a><a href="https://github.com/Element84/earth-search">Sentinel-2 catalog</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="overview.js"></script>
+<script src="neural-results.js"></script>
+<script src="neural-maps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
